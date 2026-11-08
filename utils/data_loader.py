@@ -1,7 +1,11 @@
 from pathlib import Path
 import pandas as pd
 
+ # Path to the CSV. __file__ is this file's location, so we go up two folders
+# (utils -> project root) and then into data/. Works on Windows, Mac and Linux.
 DATA_PATH = Path(__file__).resolve().parent.parent / "data" / "StudentsPerformance.csv"
+
+# Defined once so every function uses the same column names (avoids typos).
 SCORE_COLUMNS = ["math_score", "reading_score", "writing_score"]
 
 def clean_column_names(df):
@@ -16,6 +20,7 @@ def clean_column_names(df):
 def load_data(path=DATA_PATH):
     df = pd.read_csv(path)
     df = clean_column_names(df)
+    # axis=1 means "calculate across each row" (one student's three scores)
     df["average_score"] = df[SCORE_COLUMNS].mean(axis=1).round(1)
     return df
     
