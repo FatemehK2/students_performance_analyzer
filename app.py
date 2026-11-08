@@ -28,4 +28,4 @@ st.subheader("Data preview")
 # Copy the first 10 rows so the original df is not changed
 preview = df.head(10).copy()
 preview.index = preview.index + 1   # shift the row numbers so they start at 1
-st.dataframe(preview)    # show the table       git
+st.dataframe(preview)    # show the table      
