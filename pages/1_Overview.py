@@ -34,6 +34,9 @@ fig = px.histogram(
     labels={subject: "Score"},
 )
 
+# Add space between the bars
+fig.update_layout(bargap=0.15)
+
 # Display the Plotly chart in Streamlit
 # width="stretch" makes the chart use the available page width
 st.plotly_chart(fig, width="stretch")
