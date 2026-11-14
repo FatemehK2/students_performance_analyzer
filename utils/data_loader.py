@@ -1,5 +1,7 @@
 from pathlib import Path
+
 import pandas as pd
+import streamlit as st
 
  # Path to the CSV. __file__ is this file's location, so we go up two folders
 # (utils -> project root) and then into data/. Works on Windows, Mac and Linux.
@@ -17,6 +19,7 @@ def clean_column_names(df):
     )
     return df
 
+@st.cache_data  # Remmeber the result: the CSV is read only once, not on every rerun
 def load_data(path=DATA_PATH):
     df = pd.read_csv(path)
     df = clean_column_names(df)
