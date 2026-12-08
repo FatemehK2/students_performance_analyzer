@@ -64,7 +64,7 @@ students_performance_analyzer/
 
 ## Installation
 
-Requirements: Python 3.11 or newer (developed with Python 3.14) and Git.
+Requirements: Python 3.12 or newer (developed with Python 3.14) and Git.
 
 ### Windows 11 (PowerShell)
 
